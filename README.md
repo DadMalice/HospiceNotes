@@ -11,15 +11,23 @@ npm install
 npm run dev
 ```
 
-The prototype includes a login/sign-up screen and a routine-visit form.
-Authentication is visual only; submitting the form opens the visit screen.
-The remaining form tabs are placeholders.
+The prototype includes:
+
+- Login/sign-up screen (visual only)
+- Nurse dashboard with patient search and a review queue
+- Synthetic patient profile and visit history
+- Multi-section routine visit form
+- Sample note review with source comparison and review flags
+- Sign-confirmation dialog and a simulated signed-note screen
+
+The UI follows the five MagicPatterns screens shared for this project.
 
 ## Safety and scope
 
 - Use synthetic data only.
 - Do not enter real patient information.
-- No backend, persistence, authorization, or AI generation is implemented.
+- No backend, persistence, authorization, AI provider, or electronic signature is implemented.
+- Note generation and signing are local prototype interactions only.
 - Reference files are excluded from Git by the root `.gitignore`.
 
 ## Build
