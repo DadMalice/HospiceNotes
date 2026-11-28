@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { ReactNode } from 'react'
 
 const iconPaths = {
@@ -27,7 +28,9 @@ export function Icon({ name, className = 'h-5 w-5' }: { name: IconName; classNam
   )
 }
 
-export function AppHeader({ onHome }: { onHome: () => void }) {
+export function AppHeader({ onHome, onLogout }: { onHome: () => void; onLogout: () => void }) {
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false)
+
   return (
     <header className="sticky top-0 z-20 flex min-h-14 items-center justify-between border-b border-[#e6e3db] bg-white px-6 max-[600px]:px-4">
       <button type="button" onClick={onHome} className="flex items-center gap-2.5 text-left">
@@ -37,16 +40,39 @@ export function AppHeader({ onHome }: { onHome: () => void }) {
       <div className="flex items-center gap-4">
         <span className="rounded border border-[#e7d4a9] bg-[#fbf3df] px-2 py-1 text-[11px] font-medium text-[#765b24] max-[500px]:hidden">Demo · synthetic data only</span>
         <span className="text-sm text-[#69716d] max-[600px]:hidden">Tue, Nov 18, 2026</span>
-        <span className="grid h-8 w-8 place-items-center rounded-full bg-[#e8eeea] text-xs font-semibold text-[#345b4e]">MO</span>
+        <div className="relative">
+          <button
+            type="button"
+            aria-label="Account menu"
+            aria-expanded={accountMenuOpen}
+            aria-controls="account-menu"
+            onClick={() => setAccountMenuOpen((open) => !open)}
+            className="grid h-9 w-9 place-items-center rounded-full bg-[#e8eeea] text-xs font-semibold text-[#345b4e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#185a4f]"
+          >
+            MO
+          </button>
+          {accountMenuOpen && (
+            <div id="account-menu" className="absolute right-0 top-full z-30 mt-2 w-48 rounded-lg border border-[#e1ded6] bg-white p-2 shadow-lg">
+              <p className="px-3 py-2 text-xs text-[#737b76]">Maria Okafor, RN (demo)</p>
+              <button
+                type="button"
+                onClick={onLogout}
+                className="w-full rounded-md px-3 py-2 text-left text-sm font-medium text-[#8a4037] hover:bg-[#fbf1ef] focus-visible:outline-2 focus-visible:outline-[#185a4f]"
+              >
+                Log out
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </header>
   )
 }
 
-export function PageFrame({ children, onHome, className = '' }: { children: ReactNode; onHome: () => void; className?: string }) {
+export function PageFrame({ children, onHome, onLogout, className = '' }: { children: ReactNode; onHome: () => void; onLogout: () => void; className?: string }) {
   return (
     <div className="min-h-screen bg-[#f5f4ef] text-[#29332e]">
-      <AppHeader onHome={onHome} />
+      <AppHeader onHome={onHome} onLogout={onLogout} />
       <main className={`mx-auto w-full max-w-6xl px-6 py-8 max-[600px]:px-4 max-[600px]:py-5 ${className}`}>{children}</main>
     </div>
   )

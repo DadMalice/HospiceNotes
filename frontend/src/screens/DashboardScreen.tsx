@@ -2,12 +2,13 @@ import { useMemo, useState } from 'react'
 import type { Patient } from '../data/demo'
 import { Button, Icon, PageFrame, Panel, StatusBadge } from '../components/Shared'
 
-export function DashboardScreen({ patients, onSelectPatient, onOpenReview, onContinueVisit, onHome }: {
+export function DashboardScreen({ patients, onSelectPatient, onOpenReview, onContinueVisit, onHome, onLogout }: {
   patients: Patient[]
   onSelectPatient: (patient: Patient) => void
   onOpenReview: (patient: Patient) => void
   onContinueVisit: (patient: Patient) => void
   onHome: () => void
+  onLogout: () => void
 }) {
   const [query, setQuery] = useState('')
   const filteredPatients = useMemo(() => {
@@ -21,7 +22,7 @@ export function DashboardScreen({ patients, onSelectPatient, onOpenReview, onCon
   const thirdPatient = patients[2]
 
   return (
-    <PageFrame onHome={onHome}>
+    <PageFrame onHome={onHome} onLogout={onLogout}>
       <div className="mb-7">
         <h1 className="text-3xl font-semibold tracking-tight text-[#25332d] max-[600px]:text-2xl">Good morning, Maria</h1>
         <p className="mt-1 text-[#737b76]">5 patients assigned to you · 2 notes waiting on you</p>

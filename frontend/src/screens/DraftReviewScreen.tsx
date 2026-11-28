@@ -4,12 +4,13 @@ import { Button, Icon, PageFrame, Panel, TextAreaField } from '../components/Sha
 
 export type NoteSection = { title: string; content: string }
 
-export function DraftReviewScreen({ patient, data, onBack, onSigned, onHome }: {
+export function DraftReviewScreen({ patient, data, onBack, onSigned, onHome, onLogout }: {
   patient: Patient
   data: VisitData
   onBack: () => void
   onSigned: (sections: NoteSection[]) => void
   onHome: () => void
+  onLogout: () => void
 }) {
   const [tab, setTab] = useState<'draft' | 'source'>('draft')
   const [checked, setChecked] = useState<string[]>([])
@@ -37,7 +38,7 @@ export function DraftReviewScreen({ patient, data, onBack, onSigned, onHome }: {
   }
 
   return (
-    <PageFrame onHome={onHome} className="!max-w-5xl">
+    <PageFrame onHome={onHome} onLogout={onLogout} className="!max-w-5xl">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-start gap-3">
           <Button kind="quiet" className="-ml-3 shrink-0" onClick={onBack} aria-label="Back to visit form"><Icon name="arrowLeft" className="h-5 w-5" /></Button>

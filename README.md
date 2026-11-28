@@ -13,7 +13,7 @@ npm run dev
 
 The prototype includes:
 
-- Login/sign-up screen (visual only)
+- Login/sign-up and logout (visual only; logout resets the demo session)
 - Nurse dashboard with patient search and a review queue
 - Synthetic patient profile and visit history
 - Multi-section routine visit form

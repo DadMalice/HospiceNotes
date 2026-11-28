@@ -2,12 +2,13 @@ import type { ReactNode } from 'react'
 import type { Patient } from '../data/demo'
 import { Button, Icon, PageFrame, Panel, StatusBadge } from '../components/Shared'
 
-export function PatientProfileScreen({ patient, onBack, onStartVisit, onOpenNote, onHome }: {
+export function PatientProfileScreen({ patient, onBack, onStartVisit, onOpenNote, onHome, onLogout }: {
   patient: Patient
   onBack: () => void
   onStartVisit: () => void
   onOpenNote: () => void
   onHome: () => void
+  onLogout: () => void
 }) {
   const history = patient.id === 'HN-4K7Q' ? [
     { date: 'Nov 14, 2026', type: 'Routine visit', nurse: 'Maria Okafor, RN', status: 'In review' },
@@ -17,7 +18,7 @@ export function PatientProfileScreen({ patient, onBack, onStartVisit, onOpenNote
   ] : []
 
   return (
-    <PageFrame onHome={onHome}>
+    <PageFrame onHome={onHome} onLogout={onLogout}>
       <Button kind="quiet" className="mb-5 -ml-3" onClick={onBack}><Icon name="arrowLeft" className="h-4 w-4" />My patients</Button>
 
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#dedbd3] pb-6">

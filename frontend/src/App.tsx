@@ -33,6 +33,13 @@ export default function App() {
     setVisitData((current) => ({ ...current, [field]: value }))
   }
 
+  function logout() {
+    setSelectedPatient(demoPatients[0])
+    setVisitData(createInitialVisit(demoPatients[0]))
+    setSignedSections([])
+    setScreen('login')
+  }
+
   if (screen === 'login') return <LoginScreen onContinue={() => setScreen('dashboard')} />
 
   if (screen === 'dashboard') {
@@ -40,6 +47,7 @@ export default function App() {
       <DashboardScreen
         patients={demoPatients}
         onHome={() => setScreen('dashboard')}
+        onLogout={logout}
         onSelectPatient={(patient) => { setSelectedPatient(patient); setScreen('patient') }}
         onOpenReview={openReview}
         onContinueVisit={startVisit}
@@ -52,6 +60,7 @@ export default function App() {
       <PatientProfileScreen
         patient={selectedPatient}
         onHome={() => setScreen('dashboard')}
+        onLogout={logout}
         onBack={() => setScreen('dashboard')}
         onStartVisit={() => startVisit(selectedPatient)}
         onOpenNote={() => openReview(selectedPatient)}
@@ -68,6 +77,7 @@ export default function App() {
         onBack={() => setScreen('patient')}
         onGenerate={() => setScreen('draft')}
         onHome={() => setScreen('dashboard')}
+        onLogout={logout}
       />
     )
   }
@@ -80,6 +90,7 @@ export default function App() {
         onBack={() => setScreen('visit')}
         onSigned={(sections) => { setSignedSections(sections); setScreen('signed') }}
         onHome={() => setScreen('dashboard')}
+        onLogout={logout}
       />
     )
   }
@@ -89,6 +100,7 @@ export default function App() {
       patient={selectedPatient}
       sections={signedSections}
       onHome={() => setScreen('dashboard')}
+      onLogout={logout}
       onBack={() => setScreen('draft')}
     />
   )

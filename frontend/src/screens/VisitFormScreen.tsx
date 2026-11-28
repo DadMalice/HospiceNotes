@@ -15,13 +15,14 @@ const sections = [
 type SectionId = typeof sections[number]['id']
 type FormField = keyof VisitData
 
-export function VisitFormScreen({ patient, data, onChange, onBack, onGenerate, onHome }: {
+export function VisitFormScreen({ patient, data, onChange, onBack, onGenerate, onHome, onLogout }: {
   patient: Patient
   data: VisitData
   onChange: (field: FormField, value: string) => void
   onBack: () => void
   onGenerate: () => void
   onHome: () => void
+  onLogout: () => void
 }) {
   const [activeSection, setActiveSection] = useState<SectionId>('details')
   const [saved, setSaved] = useState(false)
@@ -46,7 +47,7 @@ export function VisitFormScreen({ patient, data, onChange, onBack, onGenerate, o
 
   return (
     <div className="min-h-screen bg-[#f5f4ef] text-[#29332e]">
-      <AppHeader onHome={onHome} />
+      <AppHeader onHome={onHome} onLogout={onLogout} />
       <div className="border-b border-[#e5e2da] bg-white px-6 py-3 max-[600px]:px-4">
         <div className="mx-auto flex max-w-6xl items-center gap-4">
           <Button kind="quiet" className="-ml-3 shrink-0" onClick={onBack} aria-label="Back to patient"><Icon name="arrowLeft" className="h-5 w-5" /></Button>

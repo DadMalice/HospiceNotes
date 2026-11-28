@@ -2,14 +2,15 @@ import type { Patient } from '../data/demo'
 import type { NoteSection } from './DraftReviewScreen'
 import { Button, Icon, PageFrame, Panel, StatusBadge } from '../components/Shared'
 
-export function SignedNoteScreen({ patient, sections, onHome, onBack }: {
+export function SignedNoteScreen({ patient, sections, onHome, onBack, onLogout }: {
   patient: Patient
   sections: NoteSection[]
   onHome: () => void
   onBack: () => void
+  onLogout: () => void
 }) {
   return (
-    <PageFrame onHome={onHome} className="!max-w-5xl">
+    <PageFrame onHome={onHome} onLogout={onLogout} className="!max-w-5xl">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-start gap-3">
           <Button kind="quiet" className="-ml-3 shrink-0" onClick={onBack} aria-label="Back to draft"><Icon name="arrowLeft" className="h-5 w-5" /></Button>
